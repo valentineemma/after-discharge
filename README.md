@@ -18,3 +18,8 @@ The web app lives in `docs/`. Open `docs/index.html` to preview locally. To rege
 ## Source
 
 Clore, J., Cios, K., DeShazo, J., & Strack, B. (2014). [Diabetes 130-US Hospitals for Years 1999–2008](https://doi.org/10.24432/C5230J). UCI Machine Learning Repository. CC BY 4.0.
+
+
+## Evaluation
+
+Gradient boosting led on validation AUROC (0.635) and reached 0.641 AUROC on 19,858 held-out encounters. The validation cutoff of 0.12285 yielded 49.9% sensitivity and 69.3% specificity on the test set. The app lets readers explore that trade-off.
