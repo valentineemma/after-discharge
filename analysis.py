@@ -221,10 +221,15 @@ def _(Path, best, cohort, curves, example_scores, features, json, profiles, raw,
     # Export de-identified aggregate results and fictional profiles for the static website when explicitly requested.
     import os as _os
     if _os.environ.get("EXPORT_SITE") == "1":
+        # Keep the web chart compact while preserving the full curves above for analysis.
+        _plot_curves = {}
+        for _name, _points in curves.items():
+            _sample = _points[::max(1, (len(_points) + 349) // 350)] + [_points[-1]]
+            _plot_curves[_name] = [[round(x, 5), round(y, 5)] for x, y in _sample]
         _data = dict(best=best, cohort=len(cohort), raw=len(raw), prevalence=float(y.mean()),
                      train=len(train), validation=len(val), test=len(test), testPrevalence=float(truth.mean()),
                      features=features, validationAuc=validation_auc, thresholds=thresholds, results=results,
-                     curves=curves, sweeps=sweeps, profiles=profiles, scores=example_scores)
+                     curves=_plot_curves, sweeps=sweeps, profiles=profiles, scores=example_scores)
         _destination = Path(__file__).resolve().parent / "docs" / "results.js"
         _destination.write_text("window.study = " + json.dumps(_data, separators=(",", ":")) + ";\n", encoding="utf-8")
     return 
